@@ -22,6 +22,7 @@ export const STATUS_LABELS: Record<ApplicationStatus, string> = {
   REJECTED: "Rejected",
   INTERVIEW_IN_PROGRESS: "Interviewing",
   COMPLETED: "Completed",
+  DUPLICATE: "Possible duplicate",
 };
 
 const STATUS_TONES: Record<ApplicationStatus, string> = {
@@ -32,6 +33,7 @@ const STATUS_TONES: Record<ApplicationStatus, string> = {
   INTERVIEW_IN_PROGRESS:
     "bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300",
   COMPLETED: "bg-green-100 text-green-800 dark:bg-green-950 dark:text-green-300",
+  DUPLICATE: "bg-orange-100 text-orange-800 dark:bg-orange-950 dark:text-orange-300",
 };
 
 export function StatusBadge({ status }: { status: ApplicationStatus }) {

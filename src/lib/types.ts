@@ -10,6 +10,36 @@ export interface ApplyResponse {
   application_id: string;
 }
 
+// Candidate accounts
+
+export interface CandidateProfile {
+  id: string;
+  full_name: string;
+  email: string;
+  has_password: boolean;
+}
+
+/** Statuses as candidates see them (internal duplicate flags show as SCREENING). */
+export type CandidateApplicationStatus = Exclude<ApplicationStatus, "DUPLICATE">;
+
+export interface CandidateApplication {
+  id: string;
+  job_id: string;
+  job_title: string;
+  status: CandidateApplicationStatus;
+  created_at: string;
+}
+
+export interface CandidateMe extends CandidateProfile {
+  applications: CandidateApplication[];
+}
+
+export interface CandidateAuthResponse {
+  access: string;
+  refresh: string;
+  candidate: CandidateProfile;
+}
+
 export interface ValidateTokenResponse {
   valid: boolean;
   candidate_name?: string;
@@ -66,7 +96,8 @@ export type ApplicationStatus =
   | "SHORTLISTED"
   | "REJECTED"
   | "INTERVIEW_IN_PROGRESS"
-  | "COMPLETED";
+  | "COMPLETED"
+  | "DUPLICATE";
 
 export interface StaffUser {
   id: number;
@@ -162,6 +193,7 @@ export interface AdminSessionReport {
 }
 
 export interface AdminApplicationDetail extends AdminApplication {
+  duplicate_of_id: string | null;
   gap_analysis: GapAnalysis | null;
   extracted_text: string | null;
   resume_url: string | null;

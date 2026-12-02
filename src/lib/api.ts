@@ -1,5 +1,5 @@
+// Applying needs a candidate session: see candidateApi.ts.
 import type {
-  ApplyResponse,
   InterviewEventType,
   JobPosition,
   StartInterviewResponse,
@@ -33,14 +33,6 @@ async function parseOrThrow<T>(response: Response): Promise<T> {
 export async function listJobs(): Promise<JobPosition[]> {
   const res = await fetch(`${API_BASE}/jobs/`);
   return parseOrThrow<JobPosition[]>(res);
-}
-
-export async function applyToJob(formData: FormData): Promise<ApplyResponse> {
-  const res = await fetch(`${API_BASE}/applications/apply`, {
-    method: "POST",
-    body: formData,
-  });
-  return parseOrThrow<ApplyResponse>(res);
 }
 
 export async function validateToken(

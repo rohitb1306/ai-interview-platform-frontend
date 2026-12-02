@@ -16,6 +16,12 @@ export default function Home() {
       >
         Apply for a role
       </Link>
+      <Link
+        href="/login"
+        className="text-sm text-neutral-600 hover:underline dark:text-neutral-400"
+      >
+        Already applied? Sign in to track your applications
+      </Link>
     </main>
   );
 }

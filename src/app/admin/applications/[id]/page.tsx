@@ -217,6 +217,23 @@ export default function AdminApplicationDetailPage() {
       {actionError && <ErrorText>{actionError}</ErrorText>}
       {inviteUrl && <InviteLinkBox url={inviteUrl} />}
 
+      {app.duplicate_of_id && (
+        <div className="rounded-2xl border border-orange-200 bg-orange-50 p-4 text-sm dark:border-orange-900 dark:bg-orange-950/40">
+          <p className="font-medium">Possible duplicate</p>
+          <p className="mt-1 text-neutral-600 dark:text-neutral-400">
+            This resume&apos;s text matches an earlier application to this role from a different
+            account, so AI screening was skipped.{" "}
+            <Link
+              href={`/admin/applications/${app.duplicate_of_id}`}
+              className="underline"
+            >
+              View the earlier application
+            </Link>
+            . Shortlist or reject manually if it&apos;s a different person.
+          </p>
+        </div>
+      )}
+
       <section className={`${cardClass} flex flex-col gap-5`}>
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
